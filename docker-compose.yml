@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  postgres-primary:
+    image: postgres:16
+    container_name: pg-primary
+    environment:
+      POSTGRES_DB: bigdata_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    command: >
+      postgres -c wal_level=replica -c max_wal_senders=3 -c hot_standby=on
+    volumes:
+      - pg_primary_data:/var/lib/postgresql/data
+
+volumes:
+  pg_primary_data:
